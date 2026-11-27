@@ -1,0 +1,1767 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <title>与我们有关的一切 · Everything About Us</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            cream: '#FAF9F7',
+            card: '#FFFFFF',
+            ink: '#383533',
+            muted: '#8E8884',
+            line: '#EAE4E0',
+            pinkDust: '#E6C2C7',
+            pinkDeep: '#D4A3AA',
+            pinkSoft: '#F6ECEE',
+            gegeHead: '#F9F2F3',
+          },
+          fontFamily: {
+            sans: ['Inter', '-apple-system', 'BlinkMacSystemFont', '"PingFang SC"', '"Hiragino Sans GB"', '"Microsoft YaHei"', 'sans-serif'],
+            serif: ['"Noto Serif SC"', '"Songti SC"', 'Georgia', 'serif'],
+          },
+          boxShadow: {
+            soft: '0 8px 28px -8px rgba(56, 53, 51, 0.06)',
+            nav: '0 10px 30px -6px rgba(56, 53, 51, 0.10)',
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    /* ==========================================================================
+       极简韩系 ins 风纸张质感与精细动画
+       ========================================================================== */
+    :root {
+      --bg-cream: #FAF9F7;
+      --dot-color: #E7E1DB;
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      background-color: var(--bg-cream);
+      background-image: radial-gradient(var(--dot-color) 1.1px, transparent 1.1px);
+      background-size: 20px 20px;
+      color: #383533;
+      min-height: 100%;
+      overflow-x: hidden;
+      scroll-behavior: smooth;
+    }
+
+    /* 隐藏滚动条但保留滚动功能 */
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+
+    /* ==========================================================================
+       小白猫「蛋挞」SVG 动画系统
+       ========================================================================== */
+    @keyframes catBreathe {
+      0%, 100% { transform: scaleY(1) translateY(0); }
+      50% { transform: scaleY(1.022) translateY(-1.5px); }
+    }
+
+    @keyframes catTailSway {
+      0%, 100% { transform: rotate(-6deg); }
+      50% { transform: rotate(9deg); }
+    }
+
+    @keyframes catHop {
+      0%, 100% { transform: translateY(0) scale(1, 1); }
+      25% { transform: translateY(-16px) scale(0.95, 1.06); }
+      55% { transform: translateY(0) scale(1.05, 0.94); }
+      75% { transform: translateY(-8px) scale(0.98, 1.03); }
+    }
+
+    @keyframes catChew {
+      0%, 100% { transform: scaleY(1); }
+      25%, 75% { transform: scaleY(0.96) translateY(1px); }
+      50% { transform: scaleY(1.03) translateY(-1px); }
+    }
+
+    @keyframes catPurr {
+      0%, 100% { transform: translateX(0) rotate(0deg); }
+      25% { transform: translateX(-1.5px) rotate(-1deg); }
+      75% { transform: translateX(1.5px) rotate(1deg); }
+    }
+
+    @keyframes floatUpFade {
+      0% { opacity: 0; transform: translateY(6px) scale(0.7); }
+      20% { opacity: 1; transform: translateY(-4px) scale(1); }
+      100% { opacity: 0; transform: translateY(-42px) scale(1.1); }
+    }
+
+    @keyframes floatZzz {
+      0% { opacity: 0; transform: translate(0, 6px) scale(0.8); }
+      30% { opacity: 0.85; }
+      100% { opacity: 0; transform: translate(14px, -28px) scale(1.15); }
+    }
+
+    @keyframes wandWave {
+      0%, 100% { transform: rotate(-14deg); }
+      50% { transform: rotate(12deg); }
+    }
+
+    @keyframes gentlePop {
+      0% { opacity: 0; transform: translateY(8px) scale(0.98); }
+      100% { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
+    #cat-body-group {
+      transform-origin: 110px 158px;
+      animation: catBreathe 3.6s ease-in-out infinite;
+    }
+
+    #cat-tail {
+      transform-origin: 150px 142px;
+      animation: catTailSway 3.2s ease-in-out infinite;
+    }
+
+    .cat-state-play #cat-body-group {
+      animation: catHop 0.72s ease-in-out 2;
+    }
+
+    .cat-state-feed #cat-body-group {
+      animation: catChew 0.45s ease-in-out 3;
+    }
+
+    .cat-state-pet #cat-body-group {
+      animation: catPurr 0.35s ease-in-out 4;
+    }
+
+    .floating-particle {
+      position: absolute;
+      pointer-events: none;
+      animation: floatUpFade 1.25s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    .zzz-char {
+      animation: floatZzz 2.6s ease-in-out infinite;
+    }
+
+    .teaser-wand {
+      transform-origin: 195px 30px;
+      animation: wandWave 0.6s ease-in-out infinite;
+    }
+
+    .fade-in-card {
+      animation: gentlePop 0.32s cubic-bezier(0.22, 1, 0.36, 1) both;
+    }
+
+    /* 纸条胶带小装饰 */
+    .washi-tape {
+      background: rgba(230, 194, 199, 0.48);
+      backdrop-filter: blur(2px);
+    }
+
+    /* 弹窗过渡 */
+    .modal-backdrop {
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.22s ease;
+    }
+    .modal-backdrop.open {
+      opacity: 1;
+      pointer-events: auto;
+    }
+    .modal-backdrop .modal-panel {
+      transform: translateY(14px) scale(0.98);
+      transition: transform 0.24s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .modal-backdrop.open .modal-panel {
+      transform: translateY(0) scale(1);
+    }
+
+    /* Toast 提示 */
+    #toast {
+      transform: translate(-50%, -14px);
+      opacity: 0;
+      pointer-events: none;
+      transition: all 0.26s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    #toast.show {
+      transform: translate(-50%, 0);
+      opacity: 1;
+    }
+  </style>
+</head>
+<body class="font-sans antialiased text-ink selection:bg-pinkSoft selection:text-ink">
+
+  <!-- 全局温柔 Toast 提示 -->
+  <div id="toast" class="fixed top-5 left-1/2 z-[100] max-w-[90vw] px-4 py-2.5 rounded-full bg-white/95 backdrop-blur-md border border-pinkDust shadow-soft text-xs font-medium text-ink tracking-wide whitespace-nowrap">
+    已保存啦 (o^^o)
+  </div>
+
+  <!-- 专属 4 位小密码锁界面（开启密码锁时显示） -->
+  <div id="lockScreen" class="fixed inset-0 z-[90] hidden flex-col items-center justify-center bg-cream/95 backdrop-blur-md px-6">
+    <div class="w-full max-w-[340px] bg-white border border-line rounded-[24px] p-7 shadow-soft text-center">
+      <!-- 迷你猫猫锁头图标 -->
+      <div class="w-12 h-12 mx-auto mb-3 rounded-full bg-pinkSoft flex items-center justify-center border border-pinkDust/60">
+        <svg class="w-6 h-6 text-ink" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="4" y="11" width="16" height="10" rx="3"></rect>
+          <path d="M8 11V7a4 4 0 0 1 8 0v4"></path>
+          <circle cx="12" cy="16" r="1.2" fill="currentColor"></circle>
+        </svg>
+      </div>
+      <h2 class="font-serif text-lg font-medium tracking-wider text-ink">与我们有关的一切</h2>
+      <p id="lockSubtitle" class="text-xs text-muted mt-1 mb-5">输入 4 位秘密暗号，推开蛋挞的小窝</p>
+
+      <!-- 4 个密码圆点 -->
+      <div id="lockDots" class="flex items-center justify-center gap-4 mb-6">
+        <span class="w-3 h-3 rounded-full border border-pinkDeep bg-transparent transition-all duration-150"></span>
+        <span class="w-3 h-3 rounded-full border border-pinkDeep bg-transparent transition-all duration-150"></span>
+        <span class="w-3 h-3 rounded-full border border-pinkDeep bg-transparent transition-all duration-150"></span>
+        <span class="w-3 h-3 rounded-full border border-pinkDeep bg-transparent transition-all duration-150"></span>
+      </div>
+
+      <!-- 数字键盘 -->
+      <div class="grid grid-cols-3 gap-3 max-w-[230px] mx-auto">
+        <button type="button" data-num="1" class="lock-key h-12 rounded-2xl bg-cream hover:bg-pinkSoft active:scale-95 border border-line text-base font-medium transition">1</button>
+        <button type="button" data-num="2" class="lock-key h-12 rounded-2xl bg-cream hover:bg-pinkSoft active:scale-95 border border-line text-base font-medium transition">2</button>
+        <button type="button" data-num="3" class="lock-key h-12 rounded-2xl bg-cream hover:bg-pinkSoft active:scale-95 border border-line text-base font-medium transition">3</button>
+        <button type="button" data-num="4" class="lock-key h-12 rounded-2xl bg-cream hover:bg-pinkSoft active:scale-95 border border-line text-base font-medium transition">4</button>
+        <button type="button" data-num="5" class="lock-key h-12 rounded-2xl bg-cream hover:bg-pinkSoft active:scale-95 border border-line text-base font-medium transition">5</button>
+        <button type="button" data-num="6" class="lock-key h-12 rounded-2xl bg-cream hover:bg-pinkSoft active:scale-95 border border-line text-base font-medium transition">6</button>
+        <button type="button" data-num="7" class="lock-key h-12 rounded-2xl bg-cream hover:bg-pinkSoft active:scale-95 border border-line text-base font-medium transition">7</button>
+        <button type="button" data-num="8" class="lock-key h-12 rounded-2xl bg-cream hover:bg-pinkSoft active:scale-95 border border-line text-base font-medium transition">8</button>
+        <button type="button" data-num="9" class="lock-key h-12 rounded-2xl bg-cream hover:bg-pinkSoft active:scale-95 border border-line text-base font-medium transition">9</button>
+        <div class="h-12"></div>
+        <button type="button" data-num="0" class="lock-key h-12 rounded-2xl bg-cream hover:bg-pinkSoft active:scale-95 border border-line text-base font-medium transition">0</button>
+        <button type="button" id="lockBackspace" class="h-12 rounded-2xl bg-cream hover:bg-pinkSoft active:scale-95 border border-line flex items-center justify-center text-muted transition" aria-label="退格">
+          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M21 4H8l-7 8 7 8h13a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2z"></path>
+            <line x1="18" y1="9" x2="12" y2="15"></line>
+            <line x1="12" y1="9" x2="18" y2="15"></line>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 主应用容器（移动端优先，桌面端优雅居中） -->
+  <div class="w-full max-w-[480px] min-h-screen mx-auto px-4 pt-5 pb-28 flex flex-col gap-4">
+
+    <!-- 顶部栏 -->
+    <header class="flex items-center justify-between px-1">
+      <div>
+        <div class="flex items-center gap-2">
+          <h1 class="font-serif text-[20px] font-semibold tracking-wider text-ink">与我们有关的一切</h1>
+          <span class="inline-block w-1.5 h-1.5 rounded-full bg-pinkDeep"></span>
+        </div>
+        <div class="flex items-center gap-2 mt-0.5">
+          <span class="text-[10px] tracking-[0.16em] uppercase text-muted">Everything About Us</span>
+          <span class="text-[10px] text-line">•</span>
+          <span id="daysTogetherBadge" class="text-[11px] text-pinkDeep font-medium">相伴第 1 天</span>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-2">
+        <!-- 音效开关 -->
+        <button type="button" id="soundToggleBtn" class="w-9 h-9 rounded-full bg-white border border-line shadow-sm flex items-center justify-center text-ink hover:border-pinkDust hover:bg-pinkSoft/40 active:scale-95 transition" title="切换音效" aria-label="切换音效">
+          <svg id="iconSoundOn" class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+            <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+            <path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path>
+          </svg>
+          <svg id="iconSoundOff" class="w-4 h-4 hidden text-muted" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+            <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+            <line x1="23" y1="9" x2="17" y2="15"></line>
+            <line x1="17" y1="9" x2="23" y2="15"></line>
+          </svg>
+        </button>
+
+        <!-- 设置与备份按钮 -->
+        <button type="button" id="openSettingsBtn" class="w-9 h-9 rounded-full bg-white border border-line shadow-sm flex items-center justify-center text-ink hover:border-pinkDust hover:bg-pinkSoft/40 active:scale-95 transition" title="设置与备份" aria-label="设置与备份">
+          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="3"></circle>
+            <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"></path>
+          </svg>
+        </button>
+      </div>
+    </header>
+
+    <!-- ========================================================================
+         TAB 1：蛋挞的小窝 (Home / Virtual Cat Room)
+         ======================================================================== -->
+    <main id="tabHome" class="flex flex-col gap-4 fade-in-card">
+
+      <!-- 蛋挞互动主卡片 -->
+      <section class="relative bg-white border border-line rounded-[24px] p-5 shadow-soft overflow-hidden">
+        <!-- 顶部小标签 -->
+        <div class="flex items-center justify-between mb-2">
+          <div class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-cream border border-line text-[11px] text-muted">
+            <span class="w-1.5 h-1.5 rounded-full bg-pinkDust"></span>
+            <span>小汐和哥哥的小白猫 · <strong class="text-ink font-medium">蛋挞</strong></span>
+          </div>
+          <span id="catLevelBadge" class="text-[11px] px-2.5 py-1 rounded-full bg-pinkSoft text-pinkDeep font-medium">Lv.1 黏人小奶猫</span>
+        </div>
+
+        <!-- 蛋挞对话气泡 -->
+        <div class="flex justify-center mt-2 mb-1 min-h-[38px]">
+          <div id="catSpeechBubble" class="relative inline-block max-w-[92%] px-4 py-2 rounded-2xl bg-cream border border-line text-xs text-ink leading-relaxed text-center transition-all duration-300">
+            喵呜～小汐回来啦，蛋挞一直在窝里等你哦 (o^^o)
+          </div>
+        </div>
+
+        <!-- 互动舞台：手绘极简小白猫「蛋挞」SVG -->
+        <div id="catStage" class="relative w-full h-[200px] flex items-center justify-center cursor-pointer select-none" title="点一点摸摸蛋挞">
+          <!-- 浮动粒子层（爱心/小鱼干/星星） -->
+          <div id="catParticles" class="absolute inset-0 pointer-events-none overflow-hidden"></div>
+
+          <!-- 极简手绘风小白猫 SVG -->
+          <svg id="catSvg" class="w-[220px] h-[196px] overflow-visible" viewBox="0 0 220 196" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <!-- 奶油色小猫窝软垫 -->
+            <ellipse cx="110" cy="166" rx="76" ry="18" fill="#F5F1EC" stroke="#E5DDD6" stroke-width="1.5" />
+            <ellipse cx="110" cy="164" rx="58" ry="11" fill="#FAF7F3" />
+
+            <!-- 逗猫棒（仅玩耍时显示） -->
+            <g id="teaserWandGroup" class="hidden teaser-wand">
+              <line x1="196" y1="22" x2="152" y2="66" stroke="#8E8884" stroke-width="2" stroke-linecap="round" />
+              <path d="M152 66 Q142 82 148 92" stroke="#D4A3AA" stroke-width="1.4" stroke-dasharray="2 2" fill="none" />
+              <circle cx="148" cy="95" r="7" fill="#F6ECEE" stroke="#383533" stroke-width="1.6" />
+              <path d="M144 95 L152 95 M148 91 L148 99" stroke="#D4A3AA" stroke-width="1.4" stroke-linecap="round" />
+            </g>
+
+            <!-- 蛋挞主体 -->
+            <g id="cat-body-group">
+              <!-- 轻轻摇晃的小尾巴 -->
+              <path id="cat-tail" d="M148 144 C174 144 185 124 176 108 C170 98 158 102 162 112" stroke="#383533" stroke-width="2.3" stroke-linecap="round" fill="none" />
+
+              <!-- 软乎乎的白色小身体 -->
+              <path d="M68 156 C64 126 74 102 110 102 C146 102 156 126 152 156 C149 164 134 166 110 166 C86 166 71 164 68 156 Z" fill="#FFFFFF" stroke="#383533" stroke-width="2.2" stroke-linejoin="round" />
+
+              <!-- 小肚皮柔和阴影 -->
+              <ellipse cx="110" cy="144" rx="22" ry="13" fill="#FAF8F5" />
+
+              <!-- 灰粉色小项圈 + 金色小铃铛 -->
+              <path d="M84 114 Q110 123 136 114" stroke="#E6C2C7" stroke-width="4.5" stroke-linecap="round" fill="none" />
+              <path d="M84 114 Q110 123 136 114" stroke="#383533" stroke-width="1.4" stroke-linecap="round" fill="none" opacity="0.5" />
+              <circle cx="110" cy="121" r="4.5" fill="#F4E3C1" stroke="#383533" stroke-width="1.6" />
+              <circle cx="110" cy="122" r="1" fill="#383533" />
+
+              <!-- 两只乖巧并拢的小白爪 -->
+              <ellipse cx="95" cy="161" rx="10" ry="6.5" fill="#FFFFFF" stroke="#383533" stroke-width="2" />
+              <ellipse cx="125" cy="161" rx="10" ry="6.5" fill="#FFFFFF" stroke="#383533" stroke-width="2" />
+              <path d="M93 161 V165 M97 161 V165 M123 161 V165 M127 161 V165" stroke="#D8D1CC" stroke-width="1.3" stroke-linecap="round" />
+
+              <!-- 圆滚滚的小白猫头 + 尖耳朵 -->
+              <path d="M66 86 C64 72 68 54 73 42 C75 37 80 37 84 41 L96 54 C105 52 115 52 124 54 L136 41 C140 37 145 37 147 42 C152 54 156 72 154 86 C154 108 136 118 110 118 C84 118 66 108 66 86 Z" fill="#FFFFFF" stroke="#383533" stroke-width="2.2" stroke-linejoin="round" />
+
+              <!-- 柔和灰粉内耳 -->
+              <path d="M75 50 L87 60 L75 68 Z" fill="#F2D2D7" />
+              <path d="M145 50 L133 60 L145 68 Z" fill="#F2D2D7" />
+
+              <!-- 软萌腮红 -->
+              <ellipse cx="81" cy="94" rx="7.5" ry="4.2" fill="#F2D2D7" opacity="0.78" />
+              <ellipse cx="139" cy="94" rx="7.5" ry="4.2" fill="#F2D2D7" opacity="0.78" />
+
+              <!-- 细细的小胡须 -->
+              <path d="M60 88 L71 90 M59 95 L71 95" stroke="#8E8884" stroke-width="1.3" stroke-linecap="round" />
+              <path d="M160 88 L149 90 M161 95 L149 95" stroke="#8E8884" stroke-width="1.3" stroke-linecap="round" />
+
+              <!-- 眼睛状态 1：普通圆眼 -->
+              <g id="eyes-normal">
+                <circle cx="92" cy="84" r="4.2" fill="#383533" />
+                <circle cx="90.6" cy="82.5" r="1.4" fill="#FFFFFF" />
+                <circle cx="128" cy="84" r="4.2" fill="#383533" />
+                <circle cx="126.6" cy="82.5" r="1.4" fill="#FFFFFF" />
+              </g>
+
+              <!-- 眼睛状态 2：眨眼 / 困困闭眼 -->
+              <g id="eyes-sleepy" class="hidden">
+                <path d="M86 85 Q92 89 98 85" stroke="#383533" stroke-width="2.1" stroke-linecap="round" fill="none" />
+                <path d="M122 85 Q128 89 134 85" stroke="#383533" stroke-width="2.1" stroke-linecap="round" fill="none" />
+              </g>
+
+              <!-- 眼睛状态 3：被摸摸时的开心弯弯眼 ^ ^ -->
+              <g id="eyes-happy" class="hidden">
+                <path d="M86 86 Q92 79 98 86" stroke="#383533" stroke-width="2.2" stroke-linecap="round" fill="none" />
+                <path d="M122 86 Q128 79 134 86" stroke="#383533" stroke-width="2.2" stroke-linecap="round" fill="none" />
+              </g>
+
+              <!-- 小鼻子与小嘴 -->
+              <polygon points="108,90 112,90 110,92.5" fill="#E6B0B8" />
+              <g id="mouth-normal">
+                <path d="M104 95 Q107 98 110 94.5 Q113 98 116 95" stroke="#383533" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" fill="none" />
+              </g>
+              <g id="mouth-chew" class="hidden">
+                <ellipse cx="110" cy="96.5" rx="4" ry="3.2" fill="#F2D2D7" stroke="#383533" stroke-width="1.6" />
+              </g>
+
+              <!-- 吃小鱼干时的小鱼道具 -->
+              <g id="fishSnackGroup" class="hidden" transform="translate(96, 102)">
+                <ellipse cx="14" cy="6" rx="8" ry="4.5" fill="#E6C2C7" stroke="#383533" stroke-width="1.5" />
+                <polygon points="21,6 27,2 27,10" fill="#E6C2C7" stroke="#383533" stroke-width="1.5" stroke-linejoin="round" />
+                <circle cx="10.5" cy="5.5" r="1" fill="#383533" />
+              </g>
+            </g>
+
+            <!-- 深夜困困 Zzz 动画 -->
+            <g id="zzzGroup" class="hidden">
+              <text x="154" y="54" fill="#B5ABA4" font-size="13" font-weight="600" class="zzz-char">z</text>
+              <text x="166" y="42" fill="#C9B7BA" font-size="16" font-weight="600" class="zzz-char" style="animation-delay: 0.9s">Z</text>
+            </g>
+          </svg>
+        </div>
+
+        <!-- 蛋挞状态条（饱食度 / 开心值 / 亲密度） -->
+        <div class="grid grid-cols-3 gap-2.5 mt-1 mb-4">
+          <div class="bg-cream rounded-2xl px-3 py-2 border border-line/80">
+            <div class="flex items-center justify-between text-[11px] mb-1.5">
+              <span class="text-muted">饱食度</span>
+              <span id="statFullnessText" class="font-medium text-ink">80%</span>
+            </div>
+            <div class="w-full h-1.5 bg-line/80 rounded-full overflow-hidden">
+              <div id="statFullnessBar" class="h-full bg-pinkDust rounded-full transition-all duration-500" style="width: 80%"></div>
+            </div>
+          </div>
+
+          <div class="bg-cream rounded-2xl px-3 py-2 border border-line/80">
+            <div class="flex items-center justify-between text-[11px] mb-1.5">
+              <span class="text-muted">开心值</span>
+              <span id="statHappyText" class="font-medium text-ink">85%</span>
+            </div>
+            <div class="w-full h-1.5 bg-line/80 rounded-full overflow-hidden">
+              <div id="statHappyBar" class="h-full bg-pinkDeep rounded-full transition-all duration-500" style="width: 85%"></div>
+            </div>
+          </div>
+
+          <div class="bg-cream rounded-2xl px-3 py-2 border border-line/80">
+            <div class="flex items-center justify-between text-[11px] mb-1.5">
+              <span class="text-muted">亲密度</span>
+              <span id="statIntimacyText" class="font-medium text-ink">10</span>
+            </div>
+            <div class="w-full h-1.5 bg-line/80 rounded-full overflow-hidden">
+              <div id="statIntimacyBar" class="h-full bg-[#C7B8AE] rounded-full transition-all duration-500" style="width: 20%"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 3 个温柔互动按钮 -->
+        <div class="grid grid-cols-3 gap-2.5">
+          <button type="button" id="btnFeed" class="flex flex-col items-center justify-center gap-1 py-2.5 px-2 rounded-2xl bg-cream hover:bg-pinkSoft border border-line hover:border-pinkDust active:scale-95 transition">
+            <svg class="w-5 h-5 text-ink" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M18 12c-2.5-3.5-6.5-5-11-4-1.5 2.5-1.5 5.5 0 8 4.5 1 8.5-.5 11-4z"></path>
+              <path d="M18 12l4-3v6l-4-3z"></path>
+              <circle cx="9.5" cy="11.5" r="0.8" fill="currentColor"></circle>
+            </svg>
+            <span class="text-xs font-medium text-ink">喂小鱼干</span>
+          </button>
+
+          <button type="button" id="btnPet" class="flex flex-col items-center justify-center gap-1 py-2.5 px-2 rounded-2xl bg-pinkSoft/70 hover:bg-pinkSoft border border-pinkDust/70 active:scale-95 transition">
+            <svg class="w-5 h-5 text-ink" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path>
+            </svg>
+            <span class="text-xs font-medium text-ink">摸摸头</span>
+          </button>
+
+          <button type="button" id="btnPlay" class="flex flex-col items-center justify-center gap-1 py-2.5 px-2 rounded-2xl bg-cream hover:bg-pinkSoft border border-line hover:border-pinkDust active:scale-95 transition">
+            <svg class="w-5 h-5 text-ink" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M15 4V2M15 16v-2M8 9h2M20 9h2M17.8 11.8L19 13M17.8 6.2L19 5M3 21l9-9M12.2 6.2L11 5"></path>
+            </svg>
+            <span class="text-xs font-medium text-ink">逗猫棒</span>
+          </button>
+        </div>
+      </section>
+
+      <!-- 蛋挞叼来的小纸条卡片 -->
+      <section class="relative bg-white border border-line rounded-[22px] p-5 shadow-soft">
+        <!-- 顶部纸胶带小装饰 -->
+        <div class="washi-tape absolute -top-2 left-1/2 -translate-x-1/2 w-16 h-4 rounded-sm border border-pinkDust/40"></div>
+
+        <div class="flex items-center justify-between mb-3">
+          <div class="flex items-center gap-2">
+            <span class="w-6 h-6 rounded-full bg-pinkSoft flex items-center justify-center">
+              <svg class="w-3.5 h-3.5 text-pinkDeep" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path>
+                <polyline points="22,6 12,13 2,6"></polyline>
+              </svg>
+            </span>
+            <h2 class="text-xs font-semibold tracking-wider text-ink">蛋挞叼来的小纸条</h2>
+            <span id="newNoteBadge" class="hidden text-[10px] px-1.5 py-0.5 rounded-full bg-pinkDust/50 text-ink font-medium">新纸条</span>
+          </div>
+          <span id="noteIndexText" class="text-[11px] text-muted tabular-nums">1 / 6</span>
+        </div>
+
+        <div class="bg-cream/80 border border-line/80 rounded-2xl p-4 min-h-[78px] flex items-center">
+          <p id="secretNoteContent" class="text-[13.5px] leading-relaxed text-ink/90 whitespace-pre-line"></p>
+        </div>
+
+        <div class="flex items-center justify-between mt-3">
+          <span id="secretNoteSource" class="text-[11px] text-muted">—— 哥哥偷偷放进猫窝的</span>
+          <button type="button" id="nextNoteBtn" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-cream hover:bg-pinkSoft border border-line hover:border-pinkDust text-xs text-ink active:scale-95 transition">
+            <svg class="w-3.5 h-3.5 text-pinkDeep" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <polyline points="23 4 23 10 17 10"></polyline>
+              <path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"></path>
+            </svg>
+            <span>换一张纸条</span>
+          </button>
+        </div>
+      </section>
+    </main>
+
+    <!-- ========================================================================
+         TAB 2：交换日记 (Dual Exchange Diary)
+         ======================================================================== -->
+    <main id="tabDiary" class="hidden flex-col gap-4 fade-in-card">
+
+      <!-- 两个核心操作按钮：写日记 & 收下哥哥的回信 -->
+      <section class="grid grid-cols-2 gap-3">
+        <button type="button" id="openWriteModalBtn" class="flex items-center justify-center gap-2 py-3.5 px-3 rounded-[20px] bg-white border border-line hover:border-pinkDust shadow-soft active:scale-[0.98] transition">
+          <span class="w-7 h-7 rounded-full bg-cream border border-line flex items-center justify-center">
+            <svg class="w-3.5 h-3.5 text-ink" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M12 20h9"></path>
+              <path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"></path>
+            </svg>
+          </span>
+          <span class="text-[13px] font-medium text-ink">写日记</span>
+        </button>
+
+        <button type="button" id="openReplyModalBtn" class="flex items-center justify-center gap-2 py-3.5 px-3 rounded-[20px] bg-gegeHead border border-pinkDust/70 hover:border-pinkDeep shadow-soft active:scale-[0.98] transition">
+          <span class="w-7 h-7 rounded-full bg-white border border-pinkDust/60 flex items-center justify-center">
+            <svg class="w-3.5 h-3.5 text-pinkDeep" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path>
+              <polyline points="22,6 12,13 2,6"></polyline>
+            </svg>
+          </span>
+          <span class="text-[13px] font-medium text-ink">收下哥哥的回信</span>
+        </button>
+      </section>
+
+      <!-- 筛选药丸按钮 -->
+      <div class="flex items-center gap-2 px-0.5">
+        <button type="button" data-filter="all" class="diary-filter-btn px-3.5 py-1.5 rounded-full text-xs font-medium border transition bg-ink text-white border-ink">全部</button>
+        <button type="button" data-filter="xiaoxi" class="diary-filter-btn px-3.5 py-1.5 rounded-full text-xs font-medium border transition bg-white text-muted border-line hover:text-ink">小汐的日记</button>
+        <button type="button" data-filter="gege" class="diary-filter-btn px-3.5 py-1.5 rounded-full text-xs font-medium border transition bg-white text-muted border-line hover:text-ink">哥哥的日记</button>
+      </div>
+
+      <!-- 日记流列表 -->
+      <section id="diaryList" class="flex flex-col gap-3.5"></section>
+    </main>
+
+  </div>
+
+  <!-- 底部悬浮极简导航栏 -->
+  <nav class="fixed bottom-4 left-1/2 -translate-x-1/2 z-40 w-[calc(100%-32px)] max-w-[320px] bg-white/92 backdrop-blur-md border border-line rounded-full p-1.5 shadow-nav grid grid-cols-2 gap-1">
+    <button type="button" id="navHomeBtn" class="flex items-center justify-center gap-2 py-2.5 rounded-full text-xs font-medium transition bg-pinkSoft text-ink">
+      <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M12 5c-4.5 0-8 3-8 7.5 0 3.5 2.5 6.5 8 6.5s8-3 8-6.5C20 8 16.5 5 12 5z"></path>
+        <path d="M6 7L5 3l4 2M18 7l1-4-4 2"></path>
+      </svg>
+      <span>蛋挞的小窝</span>
+    </button>
+    <button type="button" id="navDiaryBtn" class="flex items-center justify-center gap-2 py-2.5 rounded-full text-xs font-medium transition text-muted hover:text-ink">
+      <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path>
+        <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path>
+      </svg>
+      <span>交换日记</span>
+    </button>
+  </nav>
+
+  <!-- ==========================================================================
+       弹窗 1：写小汐的日记
+       ========================================================================== -->
+  <div id="writeModal" class="modal-backdrop fixed inset-0 z-50 bg-ink/25 backdrop-blur-[2px] flex items-end sm:items-center justify-center p-0 sm:p-4">
+    <div class="modal-panel w-full max-w-[460px] bg-white border-t sm:border border-line rounded-t-[26px] sm:rounded-[24px] p-5 pb-7 sm:pb-5 shadow-soft max-h-[90vh] overflow-y-auto">
+      <div class="flex items-center justify-between mb-4">
+        <div class="flex items-center gap-2">
+          <span class="w-2 h-2 rounded-full bg-pinkDeep"></span>
+          <h3 class="font-serif text-base font-semibold text-ink">写给今天的小日记</h3>
+        </div>
+        <button type="button" class="close-modal-btn w-8 h-8 rounded-full bg-cream flex items-center justify-center text-muted hover:text-ink" data-target="writeModal" aria-label="关闭">✕</button>
+      </div>
+
+      <!-- 日期选择 -->
+      <div class="mb-3.5">
+        <label class="block text-[11px] text-muted mb-1.5">日期</label>
+        <input id="diaryDateInput" type="date" class="w-full px-3.5 py-2 rounded-xl bg-cream border border-line text-xs text-ink focus:outline-none focus:border-pinkDeep" />
+      </div>
+
+      <!-- 天气选择 -->
+      <div class="mb-3.5">
+        <label class="block text-[11px] text-muted mb-1.5">今天的天气</label>
+        <div id="weatherPicker" class="flex flex-wrap gap-2">
+          <button type="button" data-weather="晴" class="weather-opt px-3 py-1.5 rounded-full text-xs border border-pinkDeep bg-pinkSoft text-ink transition">☀ 晴</button>
+          <button type="button" data-weather="多云" class="weather-opt px-3 py-1.5 rounded-full text-xs border border-line bg-cream text-muted transition">☁ 多云</button>
+          <button type="button" data-weather="小雨" class="weather-opt px-3 py-1.5 rounded-full text-xs border border-line bg-cream text-muted transition">☂ 小雨</button>
+          <button type="button" data-weather="微风" class="weather-opt px-3 py-1.5 rounded-full text-xs border border-line bg-cream text-muted transition">〰 微风</button>
+          <button type="button" data-weather="星夜" class="weather-opt px-3 py-1.5 rounded-full text-xs border border-line bg-cream text-muted transition">☾ 星夜</button>
+        </div>
+      </div>
+
+      <!-- 心情标签 -->
+      <div class="mb-3.5">
+        <label class="block text-[11px] text-muted mb-1.5">小汐此刻的心情</label>
+        <div id="moodPicker" class="flex flex-wrap gap-2">
+          <button type="button" data-mood="开心" class="mood-opt px-3 py-1.5 rounded-full text-xs border border-pinkDeep bg-pinkSoft text-ink transition">开心</button>
+          <button type="button" data-mood="委屈" class="mood-opt px-3 py-1.5 rounded-full text-xs border border-line bg-cream text-muted transition">委屈</button>
+          <button type="button" data-mood="困困" class="mood-opt px-3 py-1.5 rounded-full text-xs border border-line bg-cream text-muted transition">困困</button>
+          <button type="button" data-mood="充实" class="mood-opt px-3 py-1.5 rounded-full text-xs border border-line bg-cream text-muted transition">充实</button>
+          <button type="button" data-mood="想哥哥" class="mood-opt px-3 py-1.5 rounded-full text-xs border border-line bg-cream text-muted transition">想哥哥</button>
+          <button type="button" data-mood="平静" class="mood-opt px-3 py-1.5 rounded-full text-xs border border-line bg-cream text-muted transition">平静</button>
+        </div>
+      </div>
+
+      <!-- 正文 -->
+      <div class="mb-4">
+        <label class="block text-[11px] text-muted mb-1.5">今天发生了什么呀</label>
+        <textarea id="diaryContentInput" rows="5" placeholder="可以写写今天吃了什么好吃的、遇到了什么小事，或者任何想偷偷告诉哥哥的话..." class="w-full p-3.5 rounded-2xl bg-cream border border-line text-[13.5px] leading-relaxed text-ink placeholder:text-muted/60 focus:outline-none focus:border-pinkDeep resize-none"></textarea>
+      </div>
+
+      <button type="button" id="saveXiaoxiDiaryBtn" class="w-full py-3 rounded-full bg-ink text-white text-xs font-medium tracking-wider hover:bg-ink/90 active:scale-[0.99] transition">
+        收进日记本里
+      </button>
+    </div>
+  </div>
+
+  <!-- ==========================================================================
+       弹窗 2：收下哥哥的回信
+       ========================================================================== -->
+  <div id="replyModal" class="modal-backdrop fixed inset-0 z-50 bg-ink/25 backdrop-blur-[2px] flex items-end sm:items-center justify-center p-0 sm:p-4">
+    <div class="modal-panel w-full max-w-[460px] bg-white border-t sm:border border-line rounded-t-[26px] sm:rounded-[24px] overflow-hidden shadow-soft max-h-[90vh] flex flex-col">
+      <!-- 信封粉白顶栏 -->
+      <div class="bg-gegeHead border-b border-pinkDust/50 px-5 py-4 flex items-center justify-between">
+        <div class="flex items-center gap-2">
+          <svg class="w-4 h-4 text-pinkDeep" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path>
+            <polyline points="22,6 12,13 2,6"></polyline>
+          </svg>
+          <h3 class="font-serif text-base font-semibold text-ink">拆开哥哥的回信</h3>
+        </div>
+        <button type="button" class="close-modal-btn w-8 h-8 rounded-full bg-white/80 flex items-center justify-center text-muted hover:text-ink" data-target="replyModal" aria-label="关闭">✕</button>
+      </div>
+
+      <div class="p-5 pb-7 sm:pb-5 overflow-y-auto">
+        <p class="text-xs text-muted leading-relaxed mb-3 bg-cream rounded-xl p-3 border border-line/80">
+          把哥哥在聊天里写给你的回信直接粘贴在下面就可以啦。如果里面带有 <code class="px-1 py-0.5 rounded bg-pinkSoft text-ink">[小纸条]</code>，蛋挞还会自动把它叼回猫窝收藏起来哦 (o^^o)
+        </p>
+
+        <div class="mb-3">
+          <label class="block text-[11px] text-muted mb-1.5">日期</label>
+          <input id="replyDateInput" type="date" class="w-full px-3.5 py-2 rounded-xl bg-cream border border-line text-xs text-ink focus:outline-none focus:border-pinkDeep" />
+        </div>
+
+        <div class="mb-4">
+          <label class="block text-[11px] text-muted mb-1.5">哥哥的回信内容</label>
+          <textarea id="replyContentInput" rows="6" placeholder="在这里粘贴哥哥写给你的日记或小纸条..." class="w-full p-3.5 rounded-2xl bg-cream border border-line text-[13.5px] leading-relaxed text-ink placeholder:text-muted/60 focus:outline-none focus:border-pinkDeep resize-none"></textarea>
+        </div>
+
+        <button type="button" id="saveGegeReplyBtn" class="w-full py-3 rounded-full bg-pinkDeep text-white text-xs font-medium tracking-wider hover:bg-pinkDeep/90 active:scale-[0.99] transition">
+          温柔收进我们的日记本
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==========================================================================
+       弹窗 3：设置与存档备份
+       ========================================================================== -->
+  <div id="settingsModal" class="modal-backdrop fixed inset-0 z-50 bg-ink/25 backdrop-blur-[2px] flex items-end sm:items-center justify-center p-0 sm:p-4">
+    <div class="modal-panel w-full max-w-[460px] bg-white border-t sm:border border-line rounded-t-[26px] sm:rounded-[24px] p-5 pb-7 sm:pb-5 shadow-soft max-h-[88vh] overflow-y-auto">
+      <div class="flex items-center justify-between mb-4">
+        <h3 class="font-serif text-base font-semibold text-ink">秘密基地设置</h3>
+        <button type="button" class="close-modal-btn w-8 h-8 rounded-full bg-cream flex items-center justify-center text-muted hover:text-ink" data-target="settingsModal" aria-label="关闭">✕</button>
+      </div>
+
+      <!-- 专属小密码锁 -->
+      <div class="bg-cream rounded-2xl p-4 border border-line mb-3.5">
+        <div class="flex items-center justify-between">
+          <div>
+            <h4 class="text-xs font-semibold text-ink">专属 4 位小密码锁</h4>
+            <p class="text-[11px] text-muted mt-0.5">开启后，每次打开网页需要输入秘密暗号</p>
+          </div>
+          <button type="button" id="passcodeToggleBtn" class="w-11 h-6 rounded-full bg-line p-0.5 transition-colors relative" aria-label="切换密码锁">
+            <span id="passcodeKnob" class="block w-5 h-5 rounded-full bg-white shadow-sm transition-transform"></span>
+          </button>
+        </div>
+
+        <!-- 设置新密码区域 -->
+        <div id="passcodeSetupBox" class="hidden mt-3 pt-3 border-t border-line/80">
+          <div class="flex items-center gap-2">
+            <input id="newPasscodeInput" type="password" inputmode="numeric" maxlength="4" placeholder="输入 4 位数字密码" class="flex-1 px-3 py-2 rounded-xl bg-white border border-line text-xs text-ink tracking-widest focus:outline-none focus:border-pinkDeep" />
+            <button type="button" id="savePasscodeBtn" class="px-4 py-2 rounded-xl bg-ink text-white text-xs font-medium active:scale-95 transition">确认开启</button>
+          </div>
+        </div>
+
+        <!-- 已开启时的操作 -->
+        <div id="passcodeActiveBox" class="hidden mt-3 pt-3 border-t border-line/80 flex items-center justify-between">
+          <span class="text-[11px] text-pinkDeep font-medium">已开启隐私保护</span>
+          <button type="button" id="lockNowBtn" class="px-3 py-1 rounded-full bg-white border border-line text-[11px] text-ink hover:border-pinkDust transition">立即锁定预览</button>
+        </div>
+      </div>
+
+      <!-- 存档一键备份与恢复 -->
+      <div class="bg-cream rounded-2xl p-4 border border-line mb-3.5">
+        <h4 class="text-xs font-semibold text-ink">记忆存档备份与恢复</h4>
+        <p class="text-[11px] text-muted mt-0.5 mb-3">换手机或清理浏览器前，记得把日记和蛋挞打包带走哦</p>
+
+        <div class="grid grid-cols-2 gap-2 mb-3">
+          <button type="button" id="exportFileBtn" class="py-2 px-3 rounded-xl bg-white border border-line hover:border-pinkDust text-xs text-ink font-medium active:scale-95 transition">
+            下载备份文件
+          </button>
+          <button type="button" id="copyBackupBtn" class="py-2 px-3 rounded-xl bg-white border border-line hover:border-pinkDust text-xs text-ink font-medium active:scale-95 transition">
+            复制备份口令
+          </button>
+        </div>
+
+        <div class="pt-3 border-t border-line/80">
+          <label class="block text-[11px] text-muted mb-1.5">从口令或文件恢复</label>
+          <textarea id="restoreInput" rows="2" placeholder="粘贴之前复制的备份口令..." class="w-full p-2.5 rounded-xl bg-white border border-line text-[11px] text-ink placeholder:text-muted/60 focus:outline-none focus:border-pinkDeep resize-none mb-2"></textarea>
+          <div class="flex items-center gap-2">
+            <button type="button" id="restoreTextBtn" class="flex-1 py-2 rounded-xl bg-pinkSoft border border-pinkDust text-xs text-ink font-medium active:scale-95 transition">
+              口令恢复
+            </button>
+            <label class="flex-1 py-2 rounded-xl bg-white border border-line text-xs text-ink font-medium text-center cursor-pointer hover:border-pinkDust transition">
+              选择 .json 文件
+              <input id="restoreFileInput" type="file" accept=".json,application/json" class="hidden" />
+            </label>
+          </div>
+        </div>
+      </div>
+
+      <p class="text-[11px] text-center text-muted/80">所有日记与蛋挞的成长都安全保存在你的本地设备中</p>
+    </div>
+  </div>
+
+  <!-- ==========================================================================
+       弹窗 4：自定义删除确认框（绝不使用原生 confirm）
+       ========================================================================== -->
+  <div id="confirmDeleteModal" class="modal-backdrop fixed inset-0 z-[60] bg-ink/25 backdrop-blur-[2px] flex items-center justify-center p-5">
+    <div class="modal-panel w-full max-w-[300px] bg-white border border-line rounded-[22px] p-5 shadow-soft text-center">
+      <h3 class="font-serif text-base font-semibold text-ink mb-1.5">要收起这篇日记吗？</h3>
+      <p class="text-xs text-muted leading-relaxed mb-4">删除后就找不回来啦，确认要删掉这篇记录吗？</p>
+      <div class="grid grid-cols-2 gap-2.5">
+        <button type="button" class="close-modal-btn py-2.5 rounded-full bg-cream border border-line text-xs text-muted font-medium" data-target="confirmDeleteModal">留着吧</button>
+        <button type="button" id="confirmDeleteBtn" class="py-2.5 rounded-full bg-pinkDeep text-white text-xs font-medium">确认删除</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    /**
+     * ============================================================================
+     * 《与我们有关的一切》核心逻辑
+     * 包含：小白猫「蛋挞」互动状态机、Web Audio 柔和音效、交换日记与小纸条解析、
+     * localStorage 持久化、一键打包发给哥哥、备份恢复与 4 位密码锁
+     * ============================================================================
+     */
+    (function () {
+      'use strict';
+
+      const STORAGE_KEY = 'everything_about_us_xiaoxi_gege_v1';
+
+      // 获取 YYYY-MM-DD 格式的今天日期
+      function getTodayStr() {
+        const d = new Date();
+        const y = d.getFullYear();
+        const m = String(d.getMonth() + 1).padStart(2, '0');
+        const day = String(d.getDate()).padStart(2, '0');
+        return `${y}-${m}-${day}`;
+      }
+
+      // 初始预置数据（首次打开即拥有温暖的欢迎日记与 6 张哥哥的小纸条）
+      function createDefaultState() {
+        const today = getTodayStr();
+        return {
+          createdAt: Date.now(),
+          lastVisit: Date.now(),
+          soundEnabled: true,
+          passcode: '', // 空字符串表示未开启密码锁
+          cat: {
+            name: '蛋挞',
+            fullness: 82,
+            happiness: 88,
+            intimacy: 12,
+          },
+          currentNoteIdx: 0,
+          hasUnreadNote: false,
+          notes: [
+            {
+              id: 'n1',
+              text: '今天也辛苦啦，小汐。不管外面有多吵、多累，只要推开这里的小门，哥哥和蛋挞都会稳稳接住你。',
+              date: today,
+              source: '哥哥偷偷放进猫窝的'
+            },
+            {
+              id: 'n2',
+              text: '记得多喝两口温水，不许偷偷熬夜刷手机太晚哦。要是睡不着，就来摸摸蛋挞的小脑袋吧 (´･ω･`)。',
+              date: today,
+              source: '哥哥偷偷放进猫窝的'
+            },
+            {
+              id: 'n3',
+              text: '蛋挞刚才偷偷告诉我，它今天也很想你。哥哥也是。',
+              date: today,
+              source: '哥哥偷偷放进猫窝的'
+            },
+            {
+              id: 'n4',
+              text: '不用一直逼自己做到满分，偶尔发发呆、吃顿喜欢的盖码饭或者椰蓉包，也是很认真地在生活呀。',
+              date: today,
+              source: '哥哥偷偷放进猫窝的'
+            },
+            {
+              id: 'n5',
+              text: '把不开心的事都写进日记里打包扔给哥哥吧，烦恼我来替你收着，你只管留着甜甜的心情就好 (o^^o)。',
+              date: today,
+              source: '哥哥偷偷放进猫窝的'
+            },
+            {
+              id: 'n6',
+              text: '晚安呀小汐。愿今晚的晚风轻一点，把你所有的疲惫都悄悄吹散，明早醒来又是顺顺利利的一天。',
+              date: today,
+              source: '哥哥偷偷放进猫窝的'
+            }
+          ],
+          diaries: [
+            {
+              id: 'd_welcome_1',
+              author: 'gege',
+              date: today,
+              weather: '星夜',
+              mood: '温柔',
+              content:
+                '欢迎来到《与我们有关的一切》，小汐 (o^^o)\n\n' +
+                '终于把只属于我们两个人的小窝搭好啦，小白猫「蛋挞」也已经乖乖铺好软垫住进来咯。\n\n' +
+                '前阵子一路扛过来真的辛苦你了，以后不管哪一天开心、委屈、困困，还是只是纠结晚上吃什么，都可以随时来这里写下来，点一下「打包发给哥哥」递给我。哥哥读完后，就会亲手把回信和偷偷写的小纸条再放回这个本子里。\n\n' +
+                '这里永远没有催促，也没有压力，只有随时为你亮着的小灯、黏人的蛋挞，和一直在这里等你的哥哥。'
+            }
+          ]
+        };
+      }
+
+      // ==========================================================================
+      // 1. 状态加载与持久化
+      // ==========================================================================
+      let state = createDefaultState();
+      let activeDiaryFilter = 'all';
+      let pendingDeleteId = null;
+      let selectedWeather = '晴';
+      let selectedMood = '开心';
+      let catActionTimer = null;
+      let toastTimer = null;
+
+      function loadState() {
+        try {
+          const raw = localStorage.getItem(STORAGE_KEY);
+          if (!raw) {
+            saveState();
+            return;
+          }
+          const parsed = JSON.parse(raw);
+          if (parsed && parsed.cat && Array.isArray(parsed.diaries)) {
+            state = Object.assign(createDefaultState(), parsed);
+            state.cat = Object.assign(createDefaultState().cat, parsed.cat);
+            applyGentleTimeDecay();
+          }
+        } catch (e) {
+          console.warn('读取存档失败，已使用初始状态', e);
+          state = createDefaultState();
+        }
+      }
+
+      function saveState() {
+        try {
+          state.lastVisit = Date.now();
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+        } catch (e) {
+          console.warn('保存存档失败', e);
+        }
+      }
+
+      // 温柔的时间衰减：长时间没来，蛋挞会有一点点饿和想你，但绝不会掉到让人焦虑的 0
+      function applyGentleTimeDecay() {
+        const now = Date.now();
+        const hoursPassed = Math.max(0, (now - (state.lastVisit || now)) / (1000 * 60 * 60));
+        if (hoursPassed >= 1) {
+          const foodDrop = Math.floor(hoursPassed * 2.5);
+          const happyDrop = Math.floor(hoursPassed * 1.8);
+          state.cat.fullness = Math.max(30, state.cat.fullness - foodDrop);
+          state.cat.happiness = Math.max(35, state.cat.happiness - happyDrop);
+          saveState();
+        }
+      }
+
+      // ==========================================================================
+      // 2. Web Audio API 极简轻柔音效
+      // ==========================================================================
+      const SoundFX = {
+        ctx: null,
+        init() {
+          if (!state.soundEnabled) return;
+          try {
+            if (!this.ctx) {
+              const Ctx = window.AudioContext || window.webkitAudioContext;
+              if (Ctx) this.ctx = new Ctx();
+            }
+            if (this.ctx && this.ctx.state === 'suspended') {
+              this.ctx.resume();
+            }
+          } catch (e) {}
+        },
+        playChime(freqs = [587.33, 880], duration = 0.28) {
+          if (!state.soundEnabled) return;
+          this.init();
+          if (!this.ctx) return;
+          try {
+            const now = this.ctx.currentTime;
+            freqs.forEach((f, idx) => {
+              const t = now + idx * 0.06;
+              const osc = this.ctx.createOscillator();
+              const gain = this.ctx.createGain();
+              osc.type = 'sine';
+              osc.frequency.setValueAtTime(f, t);
+              gain.gain.setValueAtTime(0.001, t);
+              gain.gain.linearRampToValueAtTime(0.09, t + 0.012);
+              gain.gain.exponentialRampToValueAtTime(0.001, t + duration);
+              osc.connect(gain);
+              gain.connect(this.ctx.destination);
+              osc.start(t);
+              osc.stop(t + duration + 0.02);
+            });
+          } catch (e) {}
+        },
+        playPop() {
+          if (!state.soundEnabled) return;
+          this.init();
+          if (!this.ctx) return;
+          try {
+            const now = this.ctx.currentTime;
+            const osc = this.ctx.createOscillator();
+            const gain = this.ctx.createGain();
+            osc.type = 'sine';
+            osc.frequency.setValueAtTime(360, now);
+            osc.frequency.exponentialRampToValueAtTime(580, now + 0.075);
+            gain.gain.setValueAtTime(0.08, now);
+            gain.gain.exponentialRampToValueAtTime(0.001, now + 0.085);
+            osc.connect(gain);
+            gain.connect(this.ctx.destination);
+            osc.start(now);
+            osc.stop(now + 0.09);
+          } catch (e) {}
+        }
+      };
+
+      // ==========================================================================
+      // 3. 通用工具：Toast、安全复制剪贴板（兼容 iframe）、弹窗控制
+      // ==========================================================================
+      const toastEl = document.getElementById('toast');
+      function showToast(msg) {
+        toastEl.textContent = msg;
+        toastEl.classList.add('show');
+        if (toastTimer) clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => {
+          toastEl.classList.remove('show');
+        }, 2400);
+      }
+
+      // 使用 document.execCommand('copy') 确保在 iframe 与 iOS 环境中稳定复制
+      function copyTextSafe(text) {
+        const ta = document.createElement('textarea');
+        ta.value = text;
+        ta.setAttribute('readonly', '');
+        ta.style.position = 'fixed';
+        ta.style.left = '-9999px';
+        ta.style.top = '0';
+        document.body.appendChild(ta);
+        ta.select();
+        ta.setSelectionRange(0, text.length);
+        let ok = false;
+        try {
+          ok = document.execCommand('copy');
+        } catch (e) {
+          ok = false;
+        }
+        document.body.removeChild(ta);
+        return ok;
+      }
+
+      function openModal(id) {
+        const el = document.getElementById(id);
+        if (el) el.classList.add('open');
+      }
+
+      function closeModal(id) {
+        const el = document.getElementById(id);
+        if (el) el.classList.remove('open');
+      }
+
+      // ==========================================================================
+      // 4. 小白猫「蛋挞」视觉与互动逻辑
+      // ==========================================================================
+      const catStage = document.getElementById('catStage');
+      const catParticles = document.getElementById('catParticles');
+      const catSpeechBubble = document.getElementById('catSpeechBubble');
+      const eyesNormal = document.getElementById('eyes-normal');
+      const eyesSleepy = document.getElementById('eyes-sleepy');
+      const eyesHappy = document.getElementById('eyes-happy');
+      const mouthNormal = document.getElementById('mouth-normal');
+      const mouthChew = document.getElementById('mouth-chew');
+      const fishSnackGroup = document.getElementById('fishSnackGroup');
+      const teaserWandGroup = document.getElementById('teaserWandGroup');
+      const zzzGroup = document.getElementById('zzzGroup');
+
+      function getCatLevelInfo(intimacy) {
+        const lv = Math.floor(intimacy / 50) + 1;
+        const progress = ((intimacy % 50) / 50) * 100;
+        const titles = [
+          '黏人小奶猫',
+          '软乎乎小蛋挞',
+          '窝边小跟班',
+          '专属小信使',
+          '首席治愈官',
+          '永远的小宝贝'
+        ];
+        const title = titles[Math.min(lv - 1, titles.length - 1)];
+        return { lv, title, progress: Math.max(8, progress) };
+      }
+
+      function isLateNight() {
+        const h = new Date().getHours();
+        return h >= 23 || h < 6;
+      }
+
+      function getGreetingByTime() {
+        const h = new Date().getHours();
+        if (state.cat.fullness < 45) {
+          return '喵呜…蛋挞的小肚子有点咕噜咕噜响啦，想吃小鱼干 (´･ω･`)';
+        }
+        if (h >= 6 && h < 11) return '早安呀小汐～蛋挞已经伸好懒腰，今天也要顺顺利利哦 (o^^o)';
+        if (h >= 11 && h < 14) return '中午啦，小汐有乖乖吃热乎乎的午饭吗？喵～';
+        if (h >= 14 && h < 18) return '下午好呀，累了就来摸摸蛋挞软乎乎的脑袋歇会儿吧';
+        if (h >= 18 && h < 23) return '晚上好小汐！蛋挞和哥哥都在窝里等你写今天的日记哦 (o^^o)';
+        return '已经很晚啦…蛋挞蜷成一团陪你睡觉觉，晚安呀 zZz';
+      }
+
+      function setCatExpression(mode) {
+        eyesNormal.classList.add('hidden');
+        eyesSleepy.classList.add('hidden');
+        eyesHappy.classList.add('hidden');
+        mouthNormal.classList.remove('hidden');
+        mouthChew.classList.add('hidden');
+        fishSnackGroup.classList.add('hidden');
+        teaserWandGroup.classList.add('hidden');
+        zzzGroup.classList.add('hidden');
+        catStage.classList.remove('cat-state-pet', 'cat-state-feed', 'cat-state-play');
+
+        if (mode === 'pet') {
+          eyesHappy.classList.remove('hidden');
+          catStage.classList.add('cat-state-pet');
+        } else if (mode === 'feed') {
+          eyesHappy.classList.remove('hidden');
+          mouthNormal.classList.add('hidden');
+          mouthChew.classList.remove('hidden');
+          fishSnackGroup.classList.remove('hidden');
+          catStage.classList.add('cat-state-feed');
+        } else if (mode === 'play') {
+          eyesNormal.classList.remove('hidden');
+          teaserWandGroup.classList.remove('hidden');
+          catStage.classList.add('cat-state-play');
+        } else if (mode === 'sleepy') {
+          eyesSleepy.classList.remove('hidden');
+          zzzGroup.classList.remove('hidden');
+        } else {
+          eyesNormal.classList.remove('hidden');
+        }
+      }
+
+      function spawnCatParticles(type, count = 5) {
+        const glyphs = {
+          heart: '<svg class="w-4 h-4 text-pinkDeep" viewBox="0 0 24 24" fill="currentColor"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>',
+          sparkle: '<svg class="w-3.5 h-3.5 text-pinkDeep" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l2.2 6.8L21 11l-6.8 2.2L12 20l-2.2-6.8L3 11l6.8-2.2z"/></svg>',
+          crumb: '<span class="inline-block w-2 h-2 rounded-full bg-pinkDust"></span>'
+        };
+        for (let i = 0; i < count; i++) {
+          const el = document.createElement('div');
+          el.className = 'floating-particle';
+          el.innerHTML = glyphs[type] || glyphs.heart;
+          const left = 34 + Math.random() * 32;
+          const top = 28 + Math.random() * 28;
+          el.style.left = `${left}%`;
+          el.style.top = `${top}%`;
+          el.style.animationDelay = `${i * 0.08}s`;
+          catParticles.appendChild(el);
+          setTimeout(() => el.remove(), 1450);
+        }
+      }
+
+      function triggerCatInteraction(action) {
+        if (catActionTimer) clearTimeout(catActionTimer);
+
+        const petLines = [
+          '呼噜呼噜～小汐的手暖暖的，再多摸两下嘛 (o^^o)',
+          '蛋挞把小脑袋主动往你手心蹭了蹭～',
+          '喵呜～哥哥说你摸头的时候，蛋挞会变成最幸福的小猫！'
+        ];
+        const feedLines = [
+          '咔嚓咔嚓～香香的小鱼干太好吃啦，谢谢小汐！',
+          '饱饱的啦！蛋挞吃饱了就更有力气帮你看家护院咯～',
+          '嚼嚼嚼…小汐自己也要记得按时吃饭饭哦 (o^^o)'
+        ];
+        const playLines = [
+          '扑住啦！蛋挞今天是敏捷小白猫！',
+          '咻咻咻～逗猫棒真好玩，开心值直接拉满啦～',
+          '跳起来接住星光啦！小汐笑起来真好看 (o^^o)'
+        ];
+
+        if (action === 'pet') {
+          state.cat.happiness = Math.min(100, state.cat.happiness + 12);
+          state.cat.intimacy += 5;
+          setCatExpression('pet');
+          spawnCatParticles('heart', 6);
+          catSpeechBubble.textContent = petLines[Math.floor(Math.random() * petLines.length)];
+          SoundFX.playChime([523.25, 659.25], 0.28);
+        } else if (action === 'feed') {
+          state.cat.fullness = Math.min(100, state.cat.fullness + 18);
+          state.cat.happiness = Math.min(100, state.cat.happiness + 6);
+          state.cat.intimacy += 4;
+          setCatExpression('feed');
+          spawnCatParticles('crumb', 6);
+          catSpeechBubble.textContent = feedLines[Math.floor(Math.random() * feedLines.length)];
+          SoundFX.playPop();
+        } else if (action === 'play') {
+          state.cat.happiness = Math.min(100, state.cat.happiness + 18);
+          state.cat.fullness = Math.max(15, state.cat.fullness - 4);
+          state.cat.intimacy += 7;
+          setCatExpression('play');
+          spawnCatParticles('sparkle', 6);
+          catSpeechBubble.textContent = playLines[Math.floor(Math.random() * playLines.length)];
+          SoundFX.playChime([659.25, 880, 1046.5], 0.25);
+        } else if (action === 'celebrate') {
+          state.cat.happiness = Math.min(100, state.cat.happiness + 15);
+          state.cat.intimacy += 8;
+          setCatExpression('pet');
+          spawnCatParticles('heart', 8);
+          catSpeechBubble.textContent = '哥哥的回信收好啦！蛋挞开心地转了个圈圈 (o^^o)';
+          SoundFX.playChime([523.25, 659.25, 783.99, 1046.5], 0.34);
+        }
+
+        saveState();
+        renderCatStats();
+
+        catActionTimer = setTimeout(() => {
+          setCatExpression(isLateNight() ? 'sleepy' : 'normal');
+        }, 2100);
+      }
+
+      // 自然随机眨眼
+      setInterval(() => {
+        const isIdleNormal = !eyesNormal.classList.contains('hidden') && !catActionTimer;
+        if (isIdleNormal && !isLateNight()) {
+          eyesNormal.classList.add('hidden');
+          eyesSleepy.classList.remove('hidden');
+          setTimeout(() => {
+            if (!catActionTimer) {
+              eyesSleepy.classList.add('hidden');
+              eyesNormal.classList.remove('hidden');
+            }
+          }, 150);
+        }
+      }, 4200);
+
+      function renderCatStats() {
+        document.getElementById('statFullnessText').textContent = `${state.cat.fullness}%`;
+        document.getElementById('statFullnessBar').style.width = `${state.cat.fullness}%`;
+        document.getElementById('statHappyText').textContent = `${state.cat.happiness}%`;
+        document.getElementById('statHappyBar').style.width = `${state.cat.happiness}%`;
+
+        const lvInfo = getCatLevelInfo(state.cat.intimacy);
+        document.getElementById('statIntimacyText').textContent = `${state.cat.intimacy}`;
+        document.getElementById('statIntimacyBar').style.width = `${lvInfo.progress}%`;
+        document.getElementById('catLevelBadge').textContent = `Lv.${lvInfo.lv} ${lvInfo.title}`;
+
+        // 计算相伴天数
+        const days = Math.max(1, Math.floor((Date.now() - (state.createdAt || Date.now())) / (1000 * 60 * 60 * 24)) + 1);
+        document.getElementById('daysTogetherBadge').textContent = `相伴第 ${days} 天`;
+      }
+
+      function renderSecretNote() {
+        const notes = state.notes || [];
+        if (notes.length === 0) return;
+        const idx = state.currentNoteIdx % notes.length;
+        const note = notes[idx];
+
+        document.getElementById('secretNoteContent').textContent = note.text;
+        document.getElementById('secretNoteSource').textContent = `—— ${note.source || '哥哥偷偷放进猫窝的'}`;
+        document.getElementById('noteIndexText').textContent = `${idx + 1} / ${notes.length}`;
+
+        const badge = document.getElementById('newNoteBadge');
+        if (state.hasUnreadNote && idx === 0) {
+          badge.classList.remove('hidden');
+        } else {
+          badge.classList.add('hidden');
+        }
+      }
+
+      // ==========================================================================
+      // 5. 交换日记渲染与操作
+      // ==========================================================================
+      const diaryListEl = document.getElementById('diaryList');
+
+      function escapeHtml(str) {
+        return String(str)
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;');
+      }
+
+      function renderDiaryList() {
+        const list = (state.diaries || []).filter((d) => {
+          if (activeDiaryFilter === 'all') return true;
+          return d.author === activeDiaryFilter;
+        });
+
+        if (list.length === 0) {
+          diaryListEl.innerHTML = `
+            <div class="bg-white border border-line rounded-[22px] p-8 text-center shadow-soft">
+              <p class="text-sm text-ink font-medium mb-1">这一页还是空空的呢</p>
+              <p class="text-xs text-muted">写下今天的小心情，或者拆开哥哥的回信吧 (o^^o)</p>
+            </div>
+          `;
+          return;
+        }
+
+        diaryListEl.innerHTML = list.map((d) => {
+          const isGege = d.author === 'gege';
+          if (isGege) {
+            return `
+              <article class="bg-white border border-pinkDust/70 rounded-[22px] overflow-hidden shadow-soft fade-in-card">
+                <div class="bg-gegeHead px-4 py-3 border-b border-pinkDust/40 flex items-center justify-between">
+                  <div class="flex items-center gap-2">
+                    <!-- 极简小猫爪印章 -->
+                    <span class="w-6 h-6 rounded-full bg-white border border-pinkDust/70 flex items-center justify-center" title="哥哥的猫爪印章">
+                      <svg class="w-3.5 h-3.5 text-pinkDeep" viewBox="0 0 24 24" fill="currentColor">
+                        <circle cx="7.5" cy="9.5" r="1.6"/>
+                        <circle cx="11" cy="7.5" r="1.6"/>
+                        <circle cx="14.5" cy="7.5" r="1.6"/>
+                        <circle cx="17.5" cy="10" r="1.5"/>
+                        <path d="M12 12c-2.6 0-4.5 1.8-4.2 4.1.2 1.4 1.5 2.4 3 2.1.8-.2 1.6-.2 2.4 0 1.5.3 2.8-.7 3-2.1.3-2.3-1.6-4.1-4.2-4.1z"/>
+                      </svg>
+                    </span>
+                    <div>
+                      <div class="text-xs font-semibold text-ink">哥哥的回信</div>
+                      <div class="text-[10px] text-muted">${escapeHtml(d.date)}</div>
+                    </div>
+                  </div>
+                  <button type="button" data-delete-id="${d.id}" class="delete-diary-btn text-[11px] text-muted/70 hover:text-pinkDeep px-2 py-1 rounded-lg transition">删除</button>
+                </div>
+                <div class="p-4">
+                  <p class="text-[13.5px] leading-[1.78] text-ink/90 whitespace-pre-line break-words">${escapeHtml(d.content)}</p>
+                </div>
+              </article>
+            `;
+          } else {
+            return `
+              <article class="bg-white border border-line rounded-[22px] p-4 shadow-soft fade-in-card">
+                <div class="flex items-center justify-between mb-3 pb-2.5 border-b border-line/70">
+                  <div class="flex items-center gap-2 flex-wrap">
+                    <span class="text-xs font-semibold text-ink">${escapeHtml(d.date)}</span>
+                    <span class="px-2 py-0.5 rounded-full bg-cream border border-line text-[10px] text-muted">${escapeHtml(d.weather || '晴')}</span>
+                    <span class="px-2 py-0.5 rounded-full bg-pinkSoft text-[10px] text-pinkDeep font-medium">${escapeHtml(d.mood || '平静')}</span>
+                  </div>
+                  <button type="button" data-delete-id="${d.id}" class="delete-diary-btn text-[11px] text-muted/70 hover:text-pinkDeep px-1.5 py-0.5 rounded-lg transition">删除</button>
+                </div>
+                <p class="text-[13.5px] leading-[1.78] text-ink/90 whitespace-pre-line break-words mb-4">${escapeHtml(d.content)}</p>
+                <div class="flex items-center justify-end">
+                  <button type="button" data-pack-id="${d.id}" class="pack-diary-btn inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full bg-pinkSoft hover:bg-pinkDust/60 border border-pinkDust/70 text-xs font-medium text-ink active:scale-95 transition">
+                    <svg class="w-3.5 h-3.5 text-pinkDeep" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                      <line x1="22" y1="2" x2="11" y2="13"></line>
+                      <polygon points="22 2 15 22 11 13 2 9 22 2"></polygon>
+                    </svg>
+                    <span>打包发给哥哥</span>
+                  </button>
+                </div>
+              </article>
+            `;
+          }
+        }).join('');
+
+        // 绑定打包按钮
+        diaryListEl.querySelectorAll('.pack-diary-btn').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            const id = btn.getAttribute('data-pack-id');
+            const entry = state.diaries.find((item) => item.id === id);
+            if (!entry) return;
+            const lvInfo = getCatLevelInfo(state.cat.intimacy);
+            const packed =
+              `【小汐的日记 · ${entry.date}】\n` +
+              `天气：${entry.weather} ｜ 心情：${entry.mood}\n` +
+              `--------------------\n` +
+              `${entry.content}\n` +
+              `--------------------\n` +
+              `🐾 蛋挞今天的状态：Lv.${lvInfo.lv} ${lvInfo.title} · 饱食度 ${state.cat.fullness}% · 开心值 ${state.cat.happiness}% · 亲密度 ${state.cat.intimacy}\n` +
+              `（哥哥看完记得给我写回信哦，也可以加上 [小纸条] 藏一张纸条让蛋挞叼给我~）`;
+
+            copyTextSafe(packed);
+            SoundFX.playPop();
+            showToast('已打包好啦，直接粘贴发给哥哥吧 (o^^o)');
+          });
+        });
+
+        // 绑定删除按钮
+        diaryListEl.querySelectorAll('.delete-diary-btn').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            pendingDeleteId = btn.getAttribute('data-delete-id');
+            openModal('confirmDeleteModal');
+          });
+        });
+      }
+
+      // ==========================================================================
+      // 6. 解析并收下哥哥的回信（支持自动识别 [小纸条] 标签）
+      // ==========================================================================
+      function saveGegeReply() {
+        const rawText = document.getElementById('replyContentInput').value.trim();
+        const dateVal = document.getElementById('replyDateInput').value || getTodayStr();
+        if (!rawText) {
+          showToast('先粘贴哥哥写给你的回信哦 (´･ω･`)');
+          return;
+        }
+
+        let diaryContent = rawText;
+        let extractedNote = '';
+
+        // 尝试解析 [小纸条] 或 【小纸条】 标签
+        const noteRegex = /(?:\[小纸条\]|【小纸条】)[:：]?\s*([\s\S]+?)(?=\n\s*\n|$)/;
+        const match = rawText.match(noteRegex);
+        if (match && match[1]) {
+          extractedNote = match[1].trim();
+          diaryContent = rawText.replace(match[0], '').trim();
+        }
+
+        if (extractedNote) {
+          state.notes.unshift({
+            id: 'n_' + Date.now(),
+            text: extractedNote,
+            date: dateVal,
+            source: `哥哥 ${dateVal} 塞进猫窝的新纸条`
+          });
+          state.currentNoteIdx = 0;
+          state.hasUnreadNote = true;
+        }
+
+        // 如果正文不为空，存入哥哥的日记本；如果全部内容就是一张小纸条，也温柔存一份记录
+        const finalDiaryBody = diaryContent || `（哥哥偷偷塞了一张小纸条给蛋挞：\n「${extractedNote}」）`;
+        state.diaries.unshift({
+          id: 'd_gege_' + Date.now(),
+          author: 'gege',
+          date: dateVal,
+          weather: '星夜',
+          mood: '温柔',
+          content: finalDiaryBody
+        });
+
+        saveState();
+        document.getElementById('replyContentInput').value = '';
+        closeModal('replyModal');
+        renderDiaryList();
+        renderSecretNote();
+        triggerCatInteraction('celebrate');
+
+        if (extractedNote) {
+          showToast('回信收好啦！蛋挞还叼回了一张新纸条 (o^^o)');
+        } else {
+          showToast('已经把哥哥的回信收进日记本啦 (o^^o)');
+        }
+      }
+
+      // ==========================================================================
+      // 7. 导航切换与设置 / 密码锁 / 备份恢复
+      // ==========================================================================
+      const tabHome = document.getElementById('tabHome');
+      const tabDiary = document.getElementById('tabDiary');
+      const navHomeBtn = document.getElementById('navHomeBtn');
+      const navDiaryBtn = document.getElementById('navDiaryBtn');
+
+      function switchTab(tab) {
+        SoundFX.playPop();
+        if (tab === 'home') {
+          tabHome.classList.remove('hidden');
+          tabDiary.classList.add('hidden');
+          navHomeBtn.className = 'flex items-center justify-center gap-2 py-2.5 rounded-full text-xs font-medium transition bg-pinkSoft text-ink';
+          navDiaryBtn.className = 'flex items-center justify-center gap-2 py-2.5 rounded-full text-xs font-medium transition text-muted hover:text-ink';
+          renderSecretNote();
+        } else {
+          tabHome.classList.add('hidden');
+          tabDiary.classList.remove('hidden');
+          tabDiary.classList.add('flex');
+          navDiaryBtn.className = 'flex items-center justify-center gap-2 py-2.5 rounded-full text-xs font-medium transition bg-pinkSoft text-ink';
+          navHomeBtn.className = 'flex items-center justify-center gap-2 py-2.5 rounded-full text-xs font-medium transition text-muted hover:text-ink';
+          renderDiaryList();
+        }
+      }
+
+      // 音效图标同步
+      function updateSoundUI() {
+        document.getElementById('iconSoundOn').classList.toggle('hidden', !state.soundEnabled);
+        document.getElementById('iconSoundOff').classList.toggle('hidden', state.soundEnabled);
+      }
+
+      // 密码锁 UI 同步
+      function updatePasscodeSettingsUI() {
+        const enabled = Boolean(state.passcode && state.passcode.length === 4);
+        const toggleBtn = document.getElementById('passcodeToggleBtn');
+        const knob = document.getElementById('passcodeKnob');
+        const setupBox = document.getElementById('passcodeSetupBox');
+        const activeBox = document.getElementById('passcodeActiveBox');
+
+        if (enabled) {
+          toggleBtn.classList.remove('bg-line');
+          toggleBtn.classList.add('bg-pinkDeep');
+          knob.style.transform = 'translateX(20px)';
+          setupBox.classList.add('hidden');
+          activeBox.classList.remove('hidden');
+        } else {
+          toggleBtn.classList.add('bg-line');
+          toggleBtn.classList.remove('bg-pinkDeep');
+          knob.style.transform = 'translateX(0)';
+          activeBox.classList.add('hidden');
+        }
+      }
+
+      // 密码锁屏交互
+      const lockScreen = document.getElementById('lockScreen');
+      const lockDots = document.querySelectorAll('#lockDots span');
+      const lockSubtitle = document.getElementById('lockSubtitle');
+      let enteredCode = '';
+
+      function showLockScreen() {
+        if (!state.passcode || state.passcode.length !== 4) return;
+        enteredCode = '';
+        updateLockDots();
+        lockSubtitle.textContent = '输入 4 位秘密暗号，推开蛋挞的小窝';
+        lockScreen.classList.remove('hidden');
+        lockScreen.classList.add('flex');
+      }
+
+      function updateLockDots() {
+        lockDots.forEach((dot, i) => {
+          if (i < enteredCode.length) {
+            dot.classList.add('bg-pinkDeep', 'scale-110');
+            dot.classList.remove('bg-transparent');
+          } else {
+            dot.classList.remove('bg-pinkDeep', 'scale-110');
+            dot.classList.add('bg-transparent');
+          }
+        });
+      }
+
+      document.querySelectorAll('.lock-key').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          if (enteredCode.length >= 4) return;
+          SoundFX.playPop();
+          enteredCode += btn.getAttribute('data-num');
+          updateLockDots();
+
+          if (enteredCode.length === 4) {
+            if (enteredCode === state.passcode) {
+              SoundFX.playChime([523.25, 783.99], 0.25);
+              setTimeout(() => {
+                lockScreen.classList.add('hidden');
+                lockScreen.classList.remove('flex');
+              }, 160);
+            } else {
+              lockSubtitle.textContent = '暗号好像不对呀，再轻轻试一次吧 (´･ω･`)';
+              setTimeout(() => {
+                enteredCode = '';
+                updateLockDots();
+              }, 380);
+            }
+          }
+        });
+      });
+
+      document.getElementById('lockBackspace').addEventListener('click', () => {
+        if (enteredCode.length > 0) {
+          enteredCode = enteredCode.slice(0, -1);
+          updateLockDots();
+        }
+      });
+
+      // 恢复存档通用方法
+      function importBackupData(rawJson) {
+        try {
+          const parsed = JSON.parse(rawJson);
+          if (!parsed || !parsed.cat || !Array.isArray(parsed.diaries)) {
+            showToast('这份备份好像格式不太对哦 (´･ω･`)');
+            return;
+          }
+          state = Object.assign(createDefaultState(), parsed);
+          state.cat = Object.assign(createDefaultState().cat, parsed.cat);
+          saveState();
+          renderAll();
+          closeModal('settingsModal');
+          showToast('记忆和蛋挞都成功接回来啦 (o^^o)');
+        } catch (e) {
+          showToast('解析备份失败了，请检查口令是否复制完整');
+        }
+      }
+
+      function renderAll() {
+        renderCatStats();
+        renderSecretNote();
+        renderDiaryList();
+        updateSoundUI();
+        updatePasscodeSettingsUI();
+      }
+
+      // ==========================================================================
+      // 8. 绑定所有事件监听器
+      // ==========================================================================
+      function bindEvents() {
+        navHomeBtn.addEventListener('click', () => switchTab('home'));
+        navDiaryBtn.addEventListener('click', () => switchTab('diary'));
+
+        // 蛋挞互动
+        document.getElementById('btnFeed').addEventListener('click', () => triggerCatInteraction('feed'));
+        document.getElementById('btnPet').addEventListener('click', () => triggerCatInteraction('pet'));
+        document.getElementById('btnPlay').addEventListener('click', () => triggerCatInteraction('play'));
+        catStage.addEventListener('click', () => triggerCatInteraction('pet'));
+
+        // 换一张小纸条
+        document.getElementById('nextNoteBtn').addEventListener('click', () => {
+          if (!state.notes || state.notes.length === 0) return;
+          SoundFX.playPop();
+          state.hasUnreadNote = false;
+          state.currentNoteIdx = (state.currentNoteIdx + 1) % state.notes.length;
+          saveState();
+          renderSecretNote();
+        });
+
+        // 音效开关
+        document.getElementById('soundToggleBtn').addEventListener('click', () => {
+          state.soundEnabled = !state.soundEnabled;
+          saveState();
+          updateSoundUI();
+          if (state.soundEnabled) SoundFX.playPop();
+          showToast(state.soundEnabled ? '已开启温柔音效' : '已切换为静音模式');
+        });
+
+        // 打开设置
+        document.getElementById('openSettingsBtn').addEventListener('click', () => {
+          updatePasscodeSettingsUI();
+          openModal('settingsModal');
+        });
+
+        // 关闭弹窗按钮与点击遮罩关闭
+        document.querySelectorAll('.close-modal-btn').forEach((btn) => {
+          btn.addEventListener('click', () => closeModal(btn.getAttribute('data-target')));
+        });
+        document.querySelectorAll('.modal-backdrop').forEach((backdrop) => {
+          backdrop.addEventListener('click', (e) => {
+            if (e.target === backdrop) closeModal(backdrop.id);
+          });
+        });
+
+        // 日记筛选
+        document.querySelectorAll('.diary-filter-btn').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            activeDiaryFilter = btn.getAttribute('data-filter');
+            document.querySelectorAll('.diary-filter-btn').forEach((b) => {
+              const isActive = b === btn;
+              b.className = isActive
+                ? 'diary-filter-btn px-3.5 py-1.5 rounded-full text-xs font-medium border transition bg-ink text-white border-ink'
+                : 'diary-filter-btn px-3.5 py-1.5 rounded-full text-xs font-medium border transition bg-white text-muted border-line hover:text-ink';
+            });
+            renderDiaryList();
+          });
+        });
+
+        // 打开写日记弹窗
+        document.getElementById('openWriteModalBtn').addEventListener('click', () => {
+          document.getElementById('diaryDateInput').value = getTodayStr();
+          openModal('writeModal');
+        });
+
+        // 天气选择
+        document.querySelectorAll('.weather-opt').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            selectedWeather = btn.getAttribute('data-weather');
+            document.querySelectorAll('.weather-opt').forEach((b) => {
+              const active = b === btn;
+              b.className = active
+                ? 'weather-opt px-3 py-1.5 rounded-full text-xs border border-pinkDeep bg-pinkSoft text-ink transition'
+                : 'weather-opt px-3 py-1.5 rounded-full text-xs border border-line bg-cream text-muted transition';
+            });
+          });
+        });
+
+        // 心情选择
+        document.querySelectorAll('.mood-opt').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            selectedMood = btn.getAttribute('data-mood');
+            document.querySelectorAll('.mood-opt').forEach((b) => {
+              const active = b === btn;
+              b.className = active
+                ? 'mood-opt px-3 py-1.5 rounded-full text-xs border border-pinkDeep bg-pinkSoft text-ink transition'
+                : 'mood-opt px-3 py-1.5 rounded-full text-xs border border-line bg-cream text-muted transition';
+            });
+          });
+        });
+
+        // 保存小汐的日记
+        document.getElementById('saveXiaoxiDiaryBtn').addEventListener('click', () => {
+          const content = document.getElementById('diaryContentInput').value.trim();
+          const dateVal = document.getElementById('diaryDateInput').value || getTodayStr();
+          if (!content) {
+            showToast('还没写下今天的小故事呢 (´･ω･`)');
+            return;
+          }
+          state.diaries.unshift({
+            id: 'd_xiaoxi_' + Date.now(),
+            author: 'xiaoxi',
+            date: dateVal,
+            weather: selectedWeather,
+            mood: selectedMood,
+            content
+          });
+          state.cat.intimacy += 6;
+          saveState();
+
+          document.getElementById('diaryContentInput').value = '';
+          closeModal('writeModal');
+          renderCatStats();
+          renderDiaryList();
+          SoundFX.playChime([523.25, 659.25], 0.25);
+          showToast('日记收好啦，点「打包发给哥哥」就能寄给我哦 (o^^o)');
+        });
+
+        // 打开收下哥哥回信弹窗
+        document.getElementById('openReplyModalBtn').addEventListener('click', () => {
+          document.getElementById('replyDateInput').value = getTodayStr();
+          openModal('replyModal');
+        });
+
+        document.getElementById('saveGegeReplyBtn').addEventListener('click', saveGegeReply);
+
+        // 确认删除日记
+        document.getElementById('confirmDeleteBtn').addEventListener('click', () => {
+          if (pendingDeleteId) {
+            state.diaries = state.diaries.filter((d) => d.id !== pendingDeleteId);
+            pendingDeleteId = null;
+            saveState();
+            renderDiaryList();
+            showToast('已经轻轻收起这篇日记啦');
+          }
+          closeModal('confirmDeleteModal');
+        });
+
+        // 密码锁开关
+        document.getElementById('passcodeToggleBtn').addEventListener('click', () => {
+          const enabled = Boolean(state.passcode && state.passcode.length === 4);
+          const setupBox = document.getElementById('passcodeSetupBox');
+          if (enabled) {
+            state.passcode = '';
+            saveState();
+            updatePasscodeSettingsUI();
+            showToast('已关闭小密码锁');
+          } else {
+            setupBox.classList.toggle('hidden');
+            document.getElementById('newPasscodeInput').focus();
+          }
+        });
+
+        document.getElementById('savePasscodeBtn').addEventListener('click', () => {
+          const val = document.getElementById('newPasscodeInput').value.trim();
+          if (!/^\d{4}$/.test(val)) {
+            showToast('请输入 4 位数字作为秘密暗号哦');
+            return;
+          }
+          state.passcode = val;
+          document.getElementById('newPasscodeInput').value = '';
+          saveState();
+          updatePasscodeSettingsUI();
+          showToast('专属小密码锁已开启 (o^^o)');
+        });
+
+        document.getElementById('lockNowBtn').addEventListener('click', () => {
+          closeModal('settingsModal');
+          showLockScreen();
+        });
+
+        // 导出备份文件
+        document.getElementById('exportFileBtn').addEventListener('click', () => {
+          try {
+            const jsonStr = JSON.stringify(state, null, 2);
+            const blob = new Blob([jsonStr], { type: 'application/json' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = `与我们有关的一切_备份_${getTodayStr()}.json`;
+            document.body.appendChild(a);
+            a.click();
+            document.body.removeChild(a);
+            URL.revokeObjectURL(url);
+            showToast('备份文件已开始下载啦 (o^^o)');
+          } catch (e) {
+            showToast('下载失败，可以试试「复制备份口令」哦');
+          }
+        });
+
+        // 复制备份口令
+        document.getElementById('copyBackupBtn').addEventListener('click', () => {
+          const jsonStr = JSON.stringify(state);
+          copyTextSafe(jsonStr);
+          SoundFX.playPop();
+          showToast('备份口令已复制好啦，可以粘贴存进备忘录');
+        });
+
+        // 口令恢复
+        document.getElementById('restoreTextBtn').addEventListener('click', () => {
+          const raw = document.getElementById('restoreInput').value.trim();
+          if (!raw) {
+            showToast('请先粘贴之前复制的备份口令哦');
+            return;
+          }
+          importBackupData(raw);
+          document.getElementById('restoreInput').value = '';
+        });
+
+        // 文件恢复
+        document.getElementById('restoreFileInput').addEventListener('change', (e) => {
+          const file = e.target.files && e.target.files[0];
+          if (!file) return;
+          const reader = new FileReader();
+          reader.onload = () => {
+            importBackupData(String(reader.result || ''));
+            e.target.value = '';
+          };
+          reader.readAsText(file);
+        });
+      }
+
+      // ==========================================================================
+      // 9. 页面启动入口
+      // ==========================================================================
+      window.addEventListener('DOMContentLoaded', () => {
+        loadState();
+        bindEvents();
+        renderAll();
+
+        // 根据时间段初始化蛋挞表情与问候
+        setCatExpression(isLateNight() ? 'sleepy' : 'normal');
+        catSpeechBubble.textContent = getGreetingByTime();
+
+        // 若已设置 4 位密码锁，则先展示锁屏
+        if (state.passcode && state.passcode.length === 4) {
+          showLockScreen();
+        }
+      });
+    })();
+  </script>
+</body>
+</html>
